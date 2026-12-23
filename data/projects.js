@@ -64,7 +64,7 @@ window.PROJECTS = [
     vibeNotes:
       "Built to make plugging in a laptop feel like powering up—without installing Python, Node, or bloated runtimes. Both HD transparent frame packs and audio stay preloaded in RAM and lock directly to the Windows audio hardware clock for zero-lag sync.",
     highlights: [
-      "1-line zero-warning PowerShell Quick Installer with live download progress (%, MB, MB/s) & Desktop/Start Menu shortcuts",
+      "1-line PowerShell Quick Installer with live download progress (%, MB, MB/s) & Desktop/Start Menu shortcuts",
       "Interactive browser demo hosted right here on BeyondZenith + portable Windows 10/11 v1.1 release ZIP",
       "Reworked dark-glass WPF Control Panel with dedicated Global Settings card, hover tooltips, live AC / battery status, and instant Preview",
       "System Tray icon with custom app icon, mode switching, Pause / Resume trigger, and one-click Start with Windows",
@@ -72,7 +72,7 @@ window.PROJECTS = [
       "Click-through & always-on-top Win32 layered overlay — never steals focus from games or apps",
       "Zero external dependencies — runs natively on Windows 10/11",
     ],
-    quickStart: `# Recommended (Windows PowerShell — zero security warning):
+    quickStart: `# Recommended (Windows PowerShell):
 irm https://naveenalt2026-cpu.github.io/install-charger.ps1 | iex`,
   },
   {

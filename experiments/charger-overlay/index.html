@@ -550,6 +550,10 @@
         font-size: 0.94rem;
       }
 
+      .download-card p code {
+        overflow-wrap: anywhere;
+      }
+
       .rec-badge {
         display: inline-flex;
         align-items: center;
@@ -611,16 +615,6 @@
 
       .quick-hint strong {
         color: var(--text);
-      }
-
-      .unblock-tip {
-        margin: 14px 0 0;
-        padding: 10px 14px;
-        border-radius: 12px;
-        background: rgba(245, 158, 11, 0.09);
-        border: 1px solid rgba(245, 158, 11, 0.32);
-        font-size: 0.83rem;
-        color: #fde68a;
       }
 
       .compat-pills {
@@ -939,7 +933,7 @@
           <div class="install-grid">
             <!-- Option 1: Zero-Warning Quick Install -->
             <div class="download-card is-quick">
-              <div class="rec-badge">★ Recommended · Zero Windows Security Warning</div>
+              <div class="rec-badge">★ Recommended · 1-Line Instant Setup</div>
               <h2>Quick Install via Windows PowerShell (v1.1)</h2>
               <p>
                 Downloads the latest release with a live progress bar (<code>%</code>, <code>MB</code>, <code>MB/s</code>),
@@ -973,9 +967,6 @@
                     <span class="compat-pill">Click-Through &amp; Always-On-Top</span>
                     <span class="compat-pill">MIT Licensed</span>
                   </div>
-                  <p class="unblock-tip">
-                    💡 <strong>Skip the Windows warning:</strong> Right-click the downloaded ZIP → <strong>Properties</strong> → check <strong>Unblock</strong> → <strong>Apply</strong> → then <strong>Extract All...</strong>
-                  </p>
                 </div>
 
                 <div class="download-actions">
@@ -1048,16 +1039,16 @@
 
           <div class="faq-list">
             <details class="faq-item">
-              <summary>Why does the 1-line command avoid the Windows security warning?</summary>
+              <summary>Why is the download ~253 MB?</summary>
               <p>
-                Browser downloads attach a Windows "Mark-of-the-Web" flag to ZIP files, triggering the popup on extracted scripts. The PowerShell Quick Installer downloads directly from GitHub Releases over HTTPS with no Mark-of-the-Web tag, and the full script is open to inspect at <code>install-charger.ps1</code>.
+                Both animations ship as pre-decoded HD transparent frame packs (120 frames for Goku Blue and 78 frames for Naruto Rasengan) plus uncompressed stereo WAV audio so playback starts in zero milliseconds on charger plug-in without needing ffmpeg or Python installed.
               </p>
             </details>
 
             <details class="faq-item">
-              <summary>Why is the download ~253 MB?</summary>
+              <summary>Windows showed an "Open File — Security Warning" on the manual ZIP — how do I skip it?</summary>
               <p>
-                Both animations ship as pre-decoded HD transparent frame packs (120 frames for Goku Blue and 78 frames for Naruto Rasengan) plus uncompressed stereo WAV audio so playback starts in zero milliseconds on charger plug-in without needing ffmpeg or Python installed.
+                Use the 1-line Quick Install command above, or for manual ZIP downloads right-click the ZIP → <strong>Properties</strong> → check <strong>Unblock</strong> → <strong>Apply</strong> before clicking <strong>Extract All...</strong>. All source code is plain text and open to inspect on GitHub.
               </p>
             </details>
 
