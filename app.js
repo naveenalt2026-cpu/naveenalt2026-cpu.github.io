@@ -10,6 +10,61 @@
 
   // Custom inline SVG cover artwork per experiment style
   const ARTWORK = {
+    charger: () => `
+      <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laptop lightning power-up illustration for Anime Charger Overlay">
+        <defs>
+          <radialGradient id="chBg" cx="50%" cy="46%" r="72%">
+            <stop offset="0%" stop-color="#172440"/>
+            <stop offset="55%" stop-color="#0d1323"/>
+            <stop offset="100%" stop-color="#070910"/>
+          </radialGradient>
+          <linearGradient id="boltGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde68a"/>
+            <stop offset="45%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#6366f1"/>
+          </linearGradient>
+          <linearGradient id="arcBlue" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="arcOrange" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#f97316" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#f97316" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="400" fill="url(#chBg)"/>
+
+        <!-- Dual aura rings (Goku blue + Naruto orange) -->
+        <circle cx="245" cy="195" r="128" fill="#38bdf8" opacity="0.11"/>
+        <circle cx="355" cy="195" r="128" fill="#f97316" opacity="0.09"/>
+        <ellipse cx="300" cy="200" rx="205" ry="96" transform="rotate(-18 300 200)" fill="none" stroke="url(#arcBlue)" stroke-width="2.5"/>
+        <ellipse cx="300" cy="200" rx="195" ry="88" transform="rotate(20 300 200)" fill="none" stroke="url(#arcOrange)" stroke-width="2.5"/>
+        <circle cx="300" cy="200" r="158" fill="none" stroke="rgba(255,255,255,0.08)" stroke-dasharray="4 8"/>
+
+        <!-- Stylized laptop mockup -->
+        <g transform="translate(158 118)">
+          <rect x="0" y="0" width="284" height="176" rx="14" fill="#101626" stroke="#33415c" stroke-width="2"/>
+          <rect x="10" y="10" width="264" height="152" rx="8" fill="#090e1a" stroke="rgba(56,189,248,0.28)" stroke-width="1"/>
+          <rect x="-18" y="176" width="320" height="12" rx="6" fill="#232c42"/>
+          <rect x="106" y="176" width="72" height="4" rx="2" fill="#0a0e18"/>
+          <!-- Glowing energy lightning bolt inside screen -->
+          <polygon points="154,28 108,94 140,94 128,144 178,76 144,76" fill="url(#boltGrad)" stroke="#fef9c3" stroke-width="1.5" stroke-linejoin="round"/>
+          <!-- Corner status dots -->
+          <circle cx="24" cy="24" r="3" fill="#38bdf8" opacity="0.8"/>
+          <circle cx="36" cy="24" r="3" fill="#f97316" opacity="0.8"/>
+          <rect x="206" y="18" width="56" height="14" rx="7" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-opacity="0.6"/>
+          <text x="234" y="28.5" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono, monospace" font-size="8.5">⚡ AC ON</text>
+        </g>
+
+        <!-- Spark particles -->
+        <circle cx="118" cy="148" r="4" fill="#38bdf8" opacity="0.85"/>
+        <circle cx="480" cy="134" r="3.5" fill="#f97316" opacity="0.85"/>
+        <circle cx="468" cy="252" r="3" fill="#fde68a" opacity="0.8"/>
+        <circle cx="136" cy="264" r="2.5" fill="#a78bfa" opacity="0.8"/>
+      </svg>
+    `,
     splendor: () => `
       <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract faceted gems illustration for Splendor">
         <defs>

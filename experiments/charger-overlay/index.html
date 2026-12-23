@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anime Charger Overlay — Try Demo &amp; Download | BeyondZenith</title>
+    <meta
+      name="description"
+      content="Play a full-screen Goku Super Saiyan Blue or Naruto Rasengan animation synced with sound when you plug in your Windows laptop charger. Try the interactive demo or download v1.0."
+    />
+    <meta property="og:title" content="Anime Charger Overlay — BeyondZenith" />
+    <meta
+      property="og:description"
+      content="Full-screen Goku Blue & Naruto Rasengan charger power-up overlay for Windows 10/11. Try the browser demo and download free."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://naveenalt2026-cpu.github.io/experiments/charger-overlay/" />
+    <link rel="icon" type="image/svg+xml" href="../../favicon.svg?v=3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #080a10;
+        --surface: #111623;
+        --surface-2: #161d2e;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.18);
+        --text: #f3f5f9;
+        --text-sec: #9aa6bc;
+        --text-muted: #6c778e;
+        --amber: #f59e0b;
+        --cyan: #38bdf8;
+        --orange: #f97316;
+        --emerald: #34d399;
+        --violet: #a78bfa;
+        --ig: #f472b6;
+        --font-display: "Space Grotesk", system-ui, sans-serif;
+        --font-body: "Inter", system-ui, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      .bg-grid {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse 85% 65% at 50% 0%, #000 40%, transparent 100%);
+        pointer-events: none;
+      }
+
+      .glow {
+        position: fixed;
+        z-index: -1;
+        border-radius: 50%;
+        filter: blur(120px);
+        opacity: 0.24;
+        pointer-events: none;
+        transition: background 450ms ease;
+      }
+
+      .glow-1 {
+        width: 520px;
+        height: 520px;
+        top: -200px;
+        left: -100px;
+        background: radial-gradient(circle, var(--cyan), transparent 70%);
+      }
+
+      body[data-mode="naruto"] .glow-1 {
+        background: radial-gradient(circle, var(--orange), transparent 70%);
+      }
+
+      .glow-2 {
+        width: 500px;
+        height: 500px;
+        top: -150px;
+        right: -140px;
+        background: radial-gradient(circle, var(--violet), transparent 70%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      /* Header */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        background: rgba(8, 10, 16, 0.82);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .topbar-inner {
+        height: 62px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.88rem;
+        color: var(--text-sec);
+        transition: color 180ms ease;
+        white-space: nowrap;
+      }
+
+      .back-link:hover {
+        color: var(--text);
+      }
+
+      .brand-center {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.98rem;
+      }
+
+      .ig-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        height: 34px;
+        padding: 0 13px;
+        border-radius: 999px;
+        border: 1px solid rgba(244, 114, 182, 0.38);
+        background: rgba(244, 114, 182, 0.08);
+        font-size: 0.82rem;
+        font-weight: 500;
+        white-space: nowrap;
+        transition: border-color 180ms ease, transform 180ms ease;
+      }
+
+      .ig-pill:hover {
+        border-color: rgba(244, 114, 182, 0.72);
+        transform: translateY(-1px);
+      }
+
+      .ig-pill svg {
+        width: 14px;
+        height: 14px;
+        color: var(--ig);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 46px 0 28px;
+        text-align: center;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--emerald);
+        margin-bottom: 18px;
+      }
+
+      .badge::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--emerald);
+      }
+
+      h1 {
+        margin: 0 auto 14px;
+        max-width: 760px;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      .accent-text {
+        background: linear-gradient(105deg, var(--cyan), var(--violet), var(--amber));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        margin: 0 auto 28px;
+        max-width: 610px;
+        font-size: 1.02rem;
+        color: var(--text-sec);
+      }
+
+      /* Mode switcher */
+      .mode-switch {
+        display: inline-flex;
+        padding: 5px;
+        gap: 6px;
+        border-radius: 999px;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .mode-btn {
+        border: none;
+        background: transparent;
+        color: var(--text-sec);
+        padding: 9px 18px;
+        border-radius: 999px;
+        font-family: var(--font-body);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 180ms ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .mode-btn:hover {
+        color: var(--text);
+      }
+
+      .mode-btn[data-active="true"][data-target="goku"] {
+        background: rgba(56, 189, 248, 0.18);
+        color: #7dd3fc;
+        box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.55);
+      }
+
+      .mode-btn[data-active="true"][data-target="naruto"] {
+        background: rgba(249, 115, 22, 0.18);
+        color: #fdba74;
+        box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.55);
+      }
+
+      /* Laptop Demo Stage */
+      .laptop-wrap {
+        max-width: 820px;
+        margin: 0 auto 24px;
+      }
+
+      .laptop-lid {
+        background: #141824;
+        border: 2px solid #2b344b;
+        border-bottom-width: 8px;
+        border-radius: 20px 20px 10px 10px;
+        padding: 12px 12px 10px;
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+        position: relative;
+      }
+
+      .laptop-camera {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #2f3a54;
+        margin: 0 auto 8px;
+      }
+
+      .screen {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: 8px;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 75% 65% at 50% 45%, #172138, #0b101d 70%),
+          linear-gradient(to right, rgba(30, 41, 59, 0.3) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(30, 41, 59, 0.3) 1px, transparent 1px);
+        background-size: auto, 40px 40px, 40px 40px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .screen video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 220ms ease;
+        background: #0b101d;
+      }
+
+      .screen.is-playing video {
+        opacity: 1;
+      }
+
+      .desktop-idle {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        text-align: center;
+        transition: opacity 220ms ease;
+      }
+
+      .screen.is-playing .desktop-idle {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .idle-icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin-bottom: 14px;
+        background: rgba(56, 189, 248, 0.14);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+      }
+
+      body[data-mode="naruto"] .idle-icon {
+        background: rgba(249, 115, 22, 0.14);
+        border-color: rgba(249, 115, 22, 0.35);
+      }
+
+      .idle-title {
+        font-family: var(--font-display);
+        font-size: clamp(1rem, 2.5vw, 1.35rem);
+        font-weight: 700;
+        margin: 0 0 4px;
+      }
+
+      .idle-sub {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--text-sec);
+      }
+
+      /* Simulated OS top bar inside screen */
+      .screen-os-bar {
+        position: absolute;
+        top: 10px;
+        left: 12px;
+        right: 12px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        pointer-events: none;
+      }
+
+      .os-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(8, 11, 18, 0.72);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: #dbe4f3;
+      }
+
+      .os-battery.is-charging {
+        border-color: rgba(52, 211, 153, 0.65);
+        color: #6ee7b7;
+      }
+
+      .laptop-base {
+        width: 108%;
+        margin-left: -4%;
+        height: 14px;
+        background: linear-gradient(180deg, #2b354d, #151b28);
+        border-radius: 0 0 18px 18px;
+        position: relative;
+      }
+
+      .laptop-base::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 110px;
+        height: 5px;
+        border-radius: 0 0 6px 6px;
+        background: #0d121c;
+      }
+
+      /* Demo controls */
+      .demo-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        font-weight: 600;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-plug {
+        background: linear-gradient(120deg, #38bdf8, #6366f1);
+        color: #06090f;
+        box-shadow: 0 12px 32px rgba(56, 189, 248, 0.28);
+      }
+
+      body[data-mode="naruto"] .btn-plug {
+        background: linear-gradient(120deg, #f59e0b, #f97316);
+        box-shadow: 0 12px 32px rgba(249, 115, 22, 0.28);
+      }
+
+      .btn-download {
+        background: linear-gradient(120deg, #f59e0b, #f97316);
+        color: #0b0d12;
+        box-shadow: 0 12px 32px rgba(245, 158, 11, 0.25);
+      }
+
+      .btn-secondary {
+        background: var(--surface);
+        border-color: var(--border-strong);
+        color: var(--text);
+      }
+
+      .btn-sound {
+        padding: 12px 16px;
+        font-size: 0.86rem;
+      }
+
+      .demo-note {
+        margin: 8px 0 0;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      /* Sections */
+      .section {
+        padding: 44px 0;
+      }
+
+      .download-card {
+        background: linear-gradient(140deg, rgba(19, 26, 42, 0.95), rgba(13, 17, 29, 0.95));
+        border: 1px solid var(--border-strong);
+        border-radius: 22px;
+        padding: 32px;
+        display: grid;
+        grid-template-columns: 1.25fr auto;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .download-card h2 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: clamp(1.45rem, 3vw, 1.9rem);
+        letter-spacing: -0.02em;
+      }
+
+      .download-card p {
+        margin: 0 0 14px;
+        color: var(--text-sec);
+        font-size: 0.96rem;
+      }
+
+      .compat-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .compat-pill {
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--text-sec);
+      }
+
+      .download-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-width: 260px;
+      }
+
+      /* Steps */
+      .section-head {
+        margin-bottom: 24px;
+      }
+
+      .eyebrow {
+        margin: 0 0 6px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--amber);
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        letter-spacing: -0.02em;
+      }
+
+      .steps-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .step-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 24px;
+      }
+
+      .step-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        background: rgba(56, 189, 248, 0.14);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: var(--cyan);
+        font-family: var(--font-mono);
+        font-weight: 700;
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+
+      .step-card h3 {
+        margin: 0 0 8px;
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+      }
+
+      .step-card p {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--text-sec);
+      }
+
+      .step-card code {
+        font-family: var(--font-mono);
+        font-size: 0.8em;
+        padding: 2px 6px;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #fde68a;
+      }
+
+      /* FAQ */
+      .faq-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      details.faq-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 20px;
+      }
+
+      details.faq-item summary {
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      details.faq-item summary::after {
+        content: "+";
+        font-family: var(--font-mono);
+        font-size: 1.15rem;
+        color: var(--text-muted);
+      }
+
+      details.faq-item[open] summary::after {
+        content: "−";
+      }
+
+      details.faq-item p {
+        margin: 12px 0 0;
+        color: var(--text-sec);
+        font-size: 0.92rem;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 28px 0;
+        margin-top: 24px;
+        font-size: 0.86rem;
+        color: var(--text-muted);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .footer-links {
+        display: flex;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      @media (max-width: 820px) {
+        .download-card {
+          grid-template-columns: 1fr;
+          padding: 24px;
+        }
+        .download-actions {
+          min-width: 0;
+          width: 100%;
+        }
+        .steps-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .brand-center {
+          display: none;
+        }
+        .hero {
+          padding-top: 32px;
+        }
+        .demo-controls .btn-plug {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body data-mode="goku">
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="glow glow-1" aria-hidden="true"></div>
+    <div class="glow glow-2" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="../../" class="back-link">← BeyondZenith</a>
+        <div class="brand-center">
+          <span>Anime Charger Overlay</span>
+        </div>
+        <a
+          href="https://www.instagram.com/beyoundzenith/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ig-pill"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>@beyoundzenith</span>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="badge">Windows 10 / 11 • Free &amp; Open Source • v1.0</div>
+          <h1>
+            Plug in your charger.<br />
+            <span class="accent-text">Trigger a full-screen power-up.</span>
+          </h1>
+          <p class="lead">
+            A zero-lag, click-through transparent desktop overlay synced frame-for-frame with audio.
+            Try the interactive demo right here, then grab the portable Windows app below.
+          </p>
+
+          <div class="mode-switch" role="tablist" aria-label="Select animation mode">
+            <button type="button" class="mode-btn" data-target="goku" data-active="true" role="tab" aria-selected="true">
+              ⚡ Goku — Super Saiyan Blue
+            </button>
+            <button type="button" class="mode-btn" data-target="naruto" data-active="false" role="tab" aria-selected="false">
+              🌀 Naruto — Rasengan
+            </button>
+          </div>
+
+          <div class="laptop-wrap">
+            <div class="laptop-lid">
+              <div class="laptop-camera" aria-hidden="true"></div>
+              <div class="screen" id="demo-screen">
+                <div class="screen-os-bar">
+                  <span class="os-chip">BeyondZenith Desktop</span>
+                  <span class="os-chip os-battery" id="battery-chip">🔋 42% · On Battery</span>
+                </div>
+
+                <div class="desktop-idle" id="desktop-idle">
+                  <div class="idle-icon" id="idle-icon">⚡</div>
+                  <p class="idle-title" id="idle-title">Goku — Super Saiyan Blue</p>
+                  <p class="idle-sub" id="idle-sub">5.0s · Remastered Bass Drop + Blazing Blue Ki Aura</p>
+                </div>
+
+                <video
+                  id="demo-video"
+                  playsinline
+                  preload="metadata"
+                  poster=""
+                  aria-label="Charger overlay animation preview"
+                >
+                  <source src="./media/goku-preview.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </div>
+            <div class="laptop-base" aria-hidden="true"></div>
+          </div>
+
+          <div class="demo-controls">
+            <button type="button" class="btn btn-plug" id="plug-btn">
+              ⚡ Plug In Charger (Try Demo)
+            </button>
+            <button type="button" class="btn btn-secondary btn-sound" id="sound-btn" aria-pressed="true">
+              🔊 Sound: On
+            </button>
+          </div>
+          <p class="demo-note">
+            Preview runs with real overlay frames &amp; audio. On Windows, the background is 100% transparent over your actual desktop or games.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="download">
+        <div class="container">
+          <div class="download-card">
+            <div>
+              <p class="eyebrow">Ready to Ship · v1.0.0</p>
+              <h2>Download for Windows 10 / 11</h2>
+              <p>
+                Includes the reworked dark-glass Control Panel, System Tray icon, instant Preview buttons,
+                one-click Start with Windows, and both HD overlay packs (Goku Blue &amp; Naruto Rasengan).
+              </p>
+              <div class="compat-pills">
+                <span class="compat-pill">Zero Dependencies</span>
+                <span class="compat-pill">No Python / Node Required</span>
+                <span class="compat-pill">Click-Through &amp; Always-On-Top</span>
+                <span class="compat-pill">MIT Licensed</span>
+              </div>
+            </div>
+
+            <div class="download-actions">
+              <a
+                class="btn btn-download"
+                id="download-zip-btn"
+                href="https://github.com/naveenalt2026-cpu/charger-anime-overlay/releases/latest/download/BeyondZenith-Charger-Overlay-v1.0.zip"
+              >
+                ↓ Download v1.0 ZIP (~253 MB)
+              </a>
+              <a
+                class="btn btn-secondary"
+                href="https://github.com/naveenalt2026-cpu/charger-anime-overlay"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Source on GitHub ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="guide">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Setup Guide</p>
+            <h2 class="section-title">How to download &amp; use it in 3 steps</h2>
+          </div>
+
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <h3>Download &amp; Extract</h3>
+              <p>
+                Hit the Download button above to get <code>BeyondZenith-Charger-Overlay-v1.0.zip</code>.
+                Right-click the ZIP and choose <strong>Extract All...</strong> into any folder you want to keep.
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num">2</div>
+              <h3>Launch the Control Panel</h3>
+              <p>
+                Double-click <code>Launch Charger Overlay.vbs</code> (or <code>Start Charger Overlay.bat</code>).
+                It opens the dark control panel and preloads both HD overlays into RAM (~1–2 seconds).
+              </p>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <h3>Pick, Preview &amp; Auto-Start</h3>
+              <p>
+                Choose <strong>Goku Blue</strong> or <strong>Naruto Rasengan</strong>, tap <strong>Preview Overlay</strong>,
+                turn on <strong>Start with Windows</strong>, and close to the system tray. Plug in your charger anytime!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">FAQ</p>
+            <h2 class="section-title">Good to know</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Why is the download ~253 MB?</summary>
+              <p>
+                Both animations ship as pre-decoded HD transparent frame packs (120 frames for Goku Blue and 78 frames for Naruto Rasengan) plus uncompressed stereo WAV audio so playback starts in zero milliseconds on charger plug-in without needing ffmpeg or Python installed.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Why does Windows show an "Open File — Security Warning"?</summary>
+              <p>
+                Because this is a free, unsigned open-source hobby app. Every line of code is plain text and easy to inspect inside <code>app/ChargerOverlayApp.ps1</code>, <code>app/install-autostart.ps1</code>, and <code>app/uninstall-autostart.ps1</code> (and on GitHub).
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does it interrupt my game or steal focus?</summary>
+              <p>
+                No. The overlay window uses Win32 <code>WS_EX_TRANSPARENT</code> and <code>WS_EX_NOACTIVATE</code>, so every mouse click and keypress passes straight through to the app underneath.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>How do I uninstall it?</summary>
+              <p>
+                Open the Control Panel (or right-click the system tray icon), click <strong>Uninstall</strong> to remove the Windows startup task and exit, and then delete the extracted folder.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does it work on Mac or Linux?</summary>
+              <p>
+                Not yet — v1.0 is built specifically for Windows 10 and 11 using native WPF, Win32 layered windows, and <code>waveOut</code>.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <span>© 2026 BeyondZenith</span>
+        <div class="footer-links">
+          <a href="../../">All Experiments</a>
+          <a href="https://www.instagram.com/beyoundzenith/" target="_blank" rel="noopener noreferrer">Instagram (@beyoundzenith)</a>
+          <a href="https://github.com/naveenalt2026-cpu/charger-anime-overlay" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const MODES = {
+          goku: {
+            icon: "⚡",
+            title: "Goku — Super Saiyan Blue",
+            sub: "5.0s · Remastered Bass Drop + Blazing Blue Ki Aura",
+            src: "./media/goku-preview.mp4",
+          },
+          naruto: {
+            icon: "🌀",
+            title: "Naruto — Rasengan",
+            sub: "3.25s · Spinning Chakra Burst + Crisp SFX",
+            src: "./media/rasengan-preview.mp4",
+          },
+        };
+
+        let currentMode = "goku";
+        let soundOn = true;
+
+        const body = document.body;
+        const screen = document.getElementById("demo-screen");
+        const video = document.getElementById("demo-video");
+        const batteryChip = document.getElementById("battery-chip");
+        const idleIcon = document.getElementById("idle-icon");
+        const idleTitle = document.getElementById("idle-title");
+        const idleSub = document.getElementById("idle-sub");
+        const plugBtn = document.getElementById("plug-btn");
+        const soundBtn = document.getElementById("sound-btn");
+        const modeBtns = document.querySelectorAll(".mode-btn");
+
+        function setBatteryCharging(charging) {
+          if (charging) {
+            batteryChip.textContent = "⚡ Charging · 43%";
+            batteryChip.classList.add("is-charging");
+          } else {
+            batteryChip.textContent = "🔋 42% · On Battery";
+            batteryChip.classList.remove("is-charging");
+          }
+        }
+
+        function switchMode(mode) {
+          if (!MODES[mode]) return;
+          currentMode = mode;
+          body.setAttribute("data-mode", mode);
+          modeBtns.forEach((btn) => {
+            const active = btn.dataset.target === mode;
+            btn.dataset.active = String(active);
+            btn.setAttribute("aria-selected", String(active));
+          });
+
+          const meta = MODES[mode];
+          idleIcon.textContent = meta.icon;
+          idleTitle.textContent = meta.title;
+          idleSub.textContent = meta.sub;
+
+          video.pause();
+          screen.classList.remove("is-playing");
+          setBatteryCharging(false);
+          video.src = meta.src;
+          video.load();
+          plugBtn.textContent = `${meta.icon} Plug In Charger (Try Demo)`;
+        }
+
+        async function playDemo() {
+          const meta = MODES[currentMode];
+          if (!video.src || !video.src.includes(meta.src.replace("./", ""))) {
+            video.src = meta.src;
+          }
+          video.currentTime = 0;
+          video.muted = !soundOn;
+          screen.classList.add("is-playing");
+          setBatteryCharging(true);
+          plugBtn.textContent = "⚡ Playing Overlay...";
+
+          try {
+            await video.play();
+          } catch {
+            // Fallback to muted playback if browser blocks unmuted autoplay
+            video.muted = true;
+            await video.play().catch(() => {});
+          }
+        }
+
+        video.addEventListener("ended", () => {
+          screen.classList.remove("is-playing");
+          setBatteryCharging(false);
+          plugBtn.textContent = `${MODES[currentMode].icon} Plug In Again (Replay)`;
+        });
+
+        modeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => switchMode(btn.dataset.target));
+        });
+
+        plugBtn.addEventListener("click", playDemo);
+
+        soundBtn.addEventListener("click", () => {
+          soundOn = !soundOn;
+          video.muted = !soundOn;
+          soundBtn.setAttribute("aria-pressed", String(soundOn));
+          soundBtn.textContent = soundOn ? "🔊 Sound: On" : "🔇 Sound: Off";
+        });
+      })();
+    </script>
+  </body>
+</html>

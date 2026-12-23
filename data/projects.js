@@ -37,6 +37,46 @@ window.PORTFOLIO_CONFIG = {
 
 window.PROJECTS = [
   {
+    id: "charger-anime-overlay",
+    title: "Anime Charger Overlay",
+    tagline: "Full-screen Goku Blue & Naruto Rasengan power-up on charger plug-in",
+    description:
+      "Turns plugging in your Windows laptop charger into a full-screen, transparent, audio-synced anime power-up moment. Features a reworked dark-glass WPF Control Panel, System Tray icon, instant Preview, and one-click Start with Windows.",
+    category: "Desktop Apps",
+    status: "Web Demo + Download",
+    statusTone: "cyan",
+    date: "2026-12",
+    featured: true,
+    artwork: "charger",
+    artBadge: "Windows 10/11 + Live Demo",
+    repoUrl: "https://github.com/naveenalt2026-cpu/charger-anime-overlay",
+    liveUrl: "./experiments/charger-overlay/",
+    hostedHere: true,
+    reelUrl: "",
+    tech: [
+      "PowerShell",
+      "C# / Win32",
+      "WPF",
+      "waveOut Audio",
+      "CoreAudio",
+      "Transparent Overlay",
+    ],
+    vibeNotes:
+      "Built to make plugging in a laptop feel like powering up—without installing Python, Node, or bloated runtimes. Both HD transparent frame packs and audio stay preloaded in RAM and lock directly to the Windows audio hardware clock for zero-lag sync.",
+    highlights: [
+      "Interactive browser demo hosted right here on BeyondZenith + portable Windows 10/11 v1.0 release ZIP",
+      "Reworked dark-glass WPF Control Panel with live AC / battery status, mode cards, and instant Preview",
+      "System Tray icon with mode switching, Pause / Resume listener, and one-click Start with Windows",
+      "Goku Super Saiyan Blue (5.0s remastered bass drop + blue aura) and Naruto Rasengan (3.25s chakra burst)",
+      "Click-through & always-on-top Win32 layered overlay — never steals focus from games or apps",
+      "Zero external dependencies — runs natively on Windows 10/11 from any extracted folder",
+    ],
+    quickStart: `# 1. Download BeyondZenith-Charger-Overlay-v1.0.zip from:
+#    https://github.com/naveenalt2026-cpu/charger-anime-overlay/releases/latest
+# 2. Right-click the ZIP -> Extract All...
+# 3. Double-click "Launch Charger Overlay.vbs"`,
+  },
+  {
     id: "splendor-mod",
     title: "Splendor — Renaissance Tabletop",
     tagline: "Cross-device party board game & Solo vs AI edition",
@@ -46,7 +86,7 @@ window.PROJECTS = [
     status: "Run Locally",
     statusTone: "emerald",
     date: "2026-10",
-    featured: true,
+    featured: false,
     artwork: "splendor",
     artBadge: "Party QR + Solo AI",
     repoUrl: "https://github.com/naveenalt2026-cpu/splendor-mod",
