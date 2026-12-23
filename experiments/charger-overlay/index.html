@@ -570,6 +570,13 @@
         margin-bottom: 12px;
       }
 
+      .cmd-label {
+        margin: 16px 0 8px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: #dbe4f3;
+      }
+
       .cmd-box {
         display: flex;
         align-items: center;
@@ -578,7 +585,7 @@
         border-radius: 14px;
         background: #080b13;
         border: 1px solid rgba(56, 189, 248, 0.3);
-        margin: 16px 0 14px;
+        margin: 0 0 14px;
         max-width: 100%;
         min-width: 0;
         overflow-x: auto;
@@ -931,7 +938,7 @@
       <section class="section" id="download">
         <div class="container">
           <div class="install-grid">
-            <!-- Option 1: Zero-Warning Quick Install -->
+            <!-- Option 1: Quick Install -->
             <div class="download-card is-quick">
               <div class="rec-badge">★ Recommended · 1-Line Instant Setup</div>
               <h2>Quick Install via Windows PowerShell (v1.1)</h2>
@@ -941,13 +948,14 @@
                 <strong>Desktop &amp; Start Menu shortcuts</strong>, and opens the Control Panel automatically.
               </p>
 
+              <p class="cmd-label">Run this command in Windows PowerShell or Terminal:</p>
               <div class="cmd-box">
                 <code id="install-cmd">irm https://naveenalt2026-cpu.github.io/install-charger.ps1 | iex</code>
                 <button type="button" class="btn btn-copy-cmd" id="copy-cmd-btn">Copy Command</button>
               </div>
 
               <p class="quick-hint">
-                Press <strong>Win + R</strong> → type <code>powershell</code> → hit <strong>Enter</strong> → right-click to paste &amp; press <strong>Enter</strong>.
+                <strong>How to run:</strong> Press <strong>Win + R</strong>, type <code>powershell</code>, press <strong>Enter</strong> — then paste (<strong>Ctrl + V</strong> or right-click) and hit <strong>Enter</strong>.
                 <a href="https://naveenalt2026-cpu.github.io/install-charger.ps1" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: underline;">Inspect script ↗</a>
               </p>
             </div>
