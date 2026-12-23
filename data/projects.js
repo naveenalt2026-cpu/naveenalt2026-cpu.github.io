@@ -45,6 +45,7 @@ window.PROJECTS = [
     date: "2026-10",
     featured: true,
     artwork: "splendor",
+    artBadge: "Party QR + Solo AI",
     repoUrl: "https://github.com/naveenalt2026-cpu/splendor-mod",
     liveUrl: "",
     tech: [

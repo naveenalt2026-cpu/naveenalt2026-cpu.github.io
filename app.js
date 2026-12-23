@@ -93,12 +93,6 @@
           <circle r="22" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
           <polygon points="0,-12 11,0 0,12 -11,0" fill="url(#onyxGem)"/>
         </g>
-
-        <!-- Subtle badge -->
-        <g transform="translate(24 344)">
-          <rect width="194" height="32" rx="16" fill="rgba(10,12,17,0.72)" stroke="rgba(255,255,255,0.16)"/>
-          <text x="16" y="21" fill="#e2e8f0" font-family="JetBrains Mono, monospace" font-size="11.5">PARTY QR + SOLO AI</text>
-        </g>
       </svg>
     `,
     default: (title = "LAB") => `
@@ -286,6 +280,7 @@
             <div class="card-art">
               ${p.featured ? '<span class="featured-ribbon">★ Featured</span>' : ""}
               ${renderArtwork(p)}
+              ${p.artBadge ? `<span class="art-badge">${escapeHtml(p.artBadge)}</span>` : ""}
             </div>
             <div class="card-body">
               <div class="card-top-row">
