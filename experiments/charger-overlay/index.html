@@ -508,6 +508,7 @@
       /* Download Section */
       .install-grid {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 18px;
       }
 
@@ -516,6 +517,8 @@
         border: 1px solid var(--border-strong);
         border-radius: 22px;
         padding: 30px 32px;
+        min-width: 0;
+        overflow: hidden;
       }
 
       .download-card.is-quick {
@@ -525,9 +528,13 @@
 
       .download-card-row {
         display: grid;
-        grid-template-columns: 1.25fr auto;
+        grid-template-columns: minmax(0, 1.25fr) auto;
         gap: 24px;
         align-items: center;
+      }
+
+      .download-card-row > * {
+        min-width: 0;
       }
 
       .download-card h2 {
@@ -568,6 +575,8 @@
         background: #080b13;
         border: 1px solid rgba(56, 189, 248, 0.3);
         margin: 16px 0 14px;
+        max-width: 100%;
+        min-width: 0;
         overflow-x: auto;
       }
 
