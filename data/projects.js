@@ -1,24 +1,27 @@
 /**
- * Portfolio configuration and project catalog.
+ * BeyondZenith — site configuration & experiments catalog.
  *
- * To add a new hobby project:
- * 1. Copy one of the project objects inside `window.PROJECTS`.
- * 2. Update its `id`, `title`, `tagline`, `description`, `tech`, links, etc.
- * 3. Commit & push to GitHub — your GitHub Pages site updates automatically!
+ * Add new experiments to `window.PROJECTS`. To ship a standalone playable
+ * web experiment directly on this site, place its files under
+ * `experiments/<slug>/` and set:
+ *   liveUrl: "./experiments/<slug>/",
+ *   hostedHere: true,
  */
 
 window.PORTFOLIO_CONFIG = {
-  brandName: "naveen.lab",
-  ownerName: "Naveen",
-  handle: "naveenalt2026-cpu",
+  brandName: "BeyondZenith",
+  instagramHandle: "beyoundzenith",
+  instagramUrl: "https://www.instagram.com/beyoundzenith/",
+  githubHandle: "naveenalt2026-cpu",
   githubUrl: "https://github.com/naveenalt2026-cpu",
-  heroBadge: "Hobby Lab • Vibecoded & Playable",
-  heroTitleLine1: "Weekend builds,",
-  heroTitleLine2: "crafted to be played.",
+  heroBadge: "Official Hub • @beyoundzenith on Instagram",
+  heroTitleLine1: "Experimental builds,",
+  heroTitleLine2: "try them yourself.",
   heroSubtitle:
-    "A living shelf for my hobby experiments, interactive web apps, tabletop adaptations, and late-night vibecoded projects—documented with what went in and how to run them.",
+    "Every experiment featured on @beyoundzenith lives here—dive into how each build works, run the code locally, or launch playable web experiments right in your browser.",
+  aboutHeading: "Behind BeyondZenith",
   aboutText:
-    "Most projects here start as a spark of curiosity—a board game that deserves a smooth living-room party mode, a small tool to scratch an itch, or an experiment with new web APIs. Every build lives openly on GitHub so I can revisit the details, share playable links, and keep iterating.",
+    "BeyondZenith is where curiosity turns into working experiments—from cross-device tabletop games to playful web apps and interactive prototypes. When you spot a build on Instagram, come here for the full breakdown, source code, and live playable drops.",
   coreStack: [
     "TypeScript",
     "React 19",
@@ -40,7 +43,7 @@ window.PROJECTS = [
     description:
       "A digital adaptation of the board game Splendor supporting both TV + smartphone party play (instant QR code join, mobile controllers, auto-reconnect) and standalone single-device matches against heuristic AI opponents.",
     category: "Games",
-    status: "Playable Locally",
+    status: "Run Locally",
     statusTone: "emerald",
     date: "2026-10",
     featured: true,
@@ -48,6 +51,8 @@ window.PROJECTS = [
     artBadge: "Party QR + Solo AI",
     repoUrl: "https://github.com/naveenalt2026-cpu/splendor-mod",
     liveUrl: "",
+    hostedHere: false,
+    reelUrl: "",
     tech: [
       "React 19",
       "TypeScript",
@@ -73,12 +78,5 @@ window.PROJECTS = [
 cd splendor-mod
 npm install
 npm start`,
-    links: [
-      {
-        label: "View Repository",
-        url: "https://github.com/naveenalt2026-cpu/splendor-mod",
-        primary: true,
-      },
-    ],
   },
 ];

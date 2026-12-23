@@ -3,19 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>naveen.lab — Hobby Vibecoded Projects</title>
+    <title>BeyondZenith — Experimental Projects &amp; Playable Builds</title>
     <meta
       name="description"
-      content="A curated portfolio of hobby vibecoded projects, tabletop games, and interactive web experiments by naveenalt2026-cpu."
+      content="Explore every experimental project featured on @beyoundzenith — full build breakdowns, source code, and playable web experiments."
     />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta property="og:title" content="BeyondZenith — Experimental Projects & Playable Builds" />
+    <meta
+      property="og:description"
+      content="Explore every experiment featured on @beyoundzenith — details, source code, and live playable builds."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://naveenalt2026-cpu.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=2" />
   </head>
   <body>
     <div class="bg-grid" aria-hidden="true"></div>
@@ -27,34 +34,39 @@
         <a href="#top" class="brand" id="brand-link">
           <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
             <path
-              d="M16 3L28 12.5L16 29L4 12.5L16 3Z"
-              stroke="url(#brandGrad)"
-              stroke-width="2.2"
-              stroke-linejoin="round"
-              fill="url(#brandGrad)"
-              fill-opacity="0.16"
+              d="M5 22C8.5 17 12.2 15 16 15C19.8 15 23.5 17 27 22"
+              stroke="url(#bzBrandGrad)"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-opacity="0.72"
             />
             <path
-              d="M4 12.5H28M16 3L11.5 12.5L16 29M16 3L20.5 12.5L16 29"
-              stroke="url(#brandGrad)"
-              stroke-width="1.2"
-              stroke-opacity="0.7"
+              d="M7.5 25L16 8L24.5 25"
+              stroke="url(#bzBrandGrad)"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
             />
+            <path
+              d="M16 8L20 17L16 15L12 17L16 8Z"
+              fill="url(#bzBrandGrad)"
+              fill-opacity="0.32"
+            />
+            <circle cx="16" cy="4.8" r="1.8" fill="#fde68a" />
             <defs>
-              <linearGradient id="brandGrad" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+              <linearGradient id="bzBrandGrad" x1="5" y1="6" x2="27" y2="25" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#f59e0b" />
-                <stop offset="0.55" stop-color="#a78bfa" />
+                <stop offset="0.52" stop-color="#a78bfa" />
                 <stop offset="1" stop-color="#38bdf8" />
               </linearGradient>
             </defs>
           </svg>
-          <span id="brand-name">naveen.lab</span>
+          <span id="brand-name">BeyondZenith</span>
         </a>
 
         <nav class="nav" aria-label="Primary navigation">
-          <a href="#projects">Projects</a>
+          <a href="#experiments">Experiments</a>
           <a href="#about">About</a>
-          <a href="#add-project">Add Project</a>
         </nav>
 
         <div class="header-actions">
@@ -75,18 +87,35 @@
           </button>
 
           <a
+            href="https://www.instagram.com/beyoundzenith/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="instagram-pill"
+            id="header-instagram-link"
+            aria-label="Follow @beyoundzenith on Instagram"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="ig-label">@beyoundzenith</span>
+          </a>
+
+          <a
             href="https://github.com/naveenalt2026-cpu"
             target="_blank"
             rel="noopener noreferrer"
-            class="github-pill"
+            class="icon-btn"
             id="header-github-link"
+            aria-label="GitHub profile"
+            title="GitHub"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path
                 d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
               />
             </svg>
-            <span>GitHub</span>
           </a>
         </div>
       </div>
@@ -96,51 +125,63 @@
       <!-- Hero Section -->
       <section class="hero">
         <div class="container">
-          <div class="status-badge">
+          <a
+            href="https://www.instagram.com/beyoundzenith/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="status-badge"
+            id="hero-badge-link"
+          >
             <span class="pulse-dot" aria-hidden="true"></span>
-            <span id="hero-badge">Hobby Lab • Vibecoded &amp; Playable</span>
-          </div>
+            <span id="hero-badge">Official Hub • @beyoundzenith on Instagram</span>
+            <span class="badge-arrow" aria-hidden="true">↗</span>
+          </a>
 
           <h1 class="hero-title">
-            <span id="hero-title-1">Weekend builds,</span>
-            <span class="gradient-text" id="hero-title-2">crafted to be played.</span>
+            <span id="hero-title-1">Experimental builds,</span>
+            <span class="gradient-text" id="hero-title-2">try them yourself.</span>
           </h1>
 
           <p class="hero-subtitle" id="hero-subtitle">
-            A living shelf for my hobby experiments, interactive web apps, tabletop adaptations, and late-night vibecoded projects—documented with what went in and how to run them.
+            Every experiment featured on @beyoundzenith lives here—dive into how each build works, run the code locally, or launch playable web experiments right in your browser.
           </p>
 
           <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary">
-              Explore Projects
+            <a href="#experiments" class="btn btn-primary">
+              Explore Experiments
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 10h10M11 6l4 4-4 4" />
               </svg>
             </a>
             <a
-              href="https://github.com/naveenalt2026-cpu"
+              href="https://www.instagram.com/beyoundzenith/"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-secondary"
-              id="hero-github-link"
+              class="btn btn-instagram"
+              id="hero-instagram-link"
             >
-              View GitHub Profile
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span id="hero-instagram-label">Follow @beyoundzenith</span>
             </a>
           </div>
 
-          <div class="stats-strip" id="stats-strip" aria-label="Portfolio summary">
+          <div class="stats-strip" id="stats-strip" aria-label="Experiment hub summary">
             <!-- Populated by app.js -->
           </div>
         </div>
       </section>
 
-      <!-- Projects Section -->
-      <section class="section" id="projects">
+      <!-- Experiments Section -->
+      <section class="section" id="experiments">
         <div class="container">
           <div class="section-head">
             <div>
-              <p class="eyebrow">Showcase</p>
-              <h2 class="section-title">Shipped &amp; Tinkering</h2>
+              <p class="eyebrow">Experiments</p>
+              <h2 class="section-title">Featured &amp; Recent Drops</h2>
             </div>
 
             <div class="controls">
@@ -152,13 +193,13 @@
                 <input
                   type="search"
                   id="search-input"
-                  placeholder="Search projects or tech..."
-                  aria-label="Search projects or technologies"
+                  placeholder="Search experiments or tech..."
+                  aria-label="Search experiments or technologies"
                   autocomplete="off"
                 />
               </div>
 
-              <select id="sort-select" class="sort-select" aria-label="Sort projects">
+              <select id="sort-select" class="sort-select" aria-label="Sort experiments">
                 <option value="featured">Featured</option>
                 <option value="newest">Newest</option>
                 <option value="title">A–Z</option>
@@ -166,7 +207,7 @@
             </div>
           </div>
 
-          <div class="filter-chips" id="filter-chips" role="tablist" aria-label="Filter by category">
+          <div class="filter-chips" id="filter-chips" role="tablist" aria-label="Filter experiments">
             <!-- Populated by app.js -->
           </div>
 
@@ -181,44 +222,49 @@
         <div class="container">
           <div class="about-grid">
             <div>
-              <p class="eyebrow">About the Lab</p>
-              <h2 class="section-title">Built for curiosity &amp; fun.</h2>
+              <p class="eyebrow">About</p>
+              <h2 class="section-title" id="about-heading">Behind BeyondZenith</h2>
               <p class="about-text" id="about-text">
-                Most projects here start as a spark of curiosity—a board game that deserves a smooth living-room party mode, a small tool to scratch an itch, or an experiment with new web APIs.
+                BeyondZenith is where curiosity turns into working experiments—from cross-device tabletop games to playful web apps and interactive prototypes. When you spot a build on Instagram, come here for the full breakdown, source code, and live playable drops.
               </p>
-              <div class="about-meta">
-                <span>Handle</span>
-                <a href="https://github.com/naveenalt2026-cpu" target="_blank" rel="noopener noreferrer" id="about-handle">@naveenalt2026-cpu</a>
+              <div class="about-links">
+                <a
+                  href="https://www.instagram.com/beyoundzenith/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="about-pill about-pill-ig"
+                  id="about-instagram"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <circle cx="12" cy="12" r="4.2" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span id="about-instagram-label">@beyoundzenith</span>
+                </a>
+                <a
+                  href="https://github.com/naveenalt2026-cpu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="about-pill"
+                  id="about-github"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.02 1.76 2.69 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+                    />
+                  </svg>
+                  <span id="about-github-label">@naveenalt2026-cpu</span>
+                </a>
               </div>
             </div>
 
             <div class="stack-panel">
-              <h3>Frequent Toolkit</h3>
+              <h3>Toolkit &amp; Tech</h3>
               <div class="tech-cloud" id="core-stack">
                 <!-- Populated by app.js -->
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Add Project Guide -->
-      <section class="section" id="add-project">
-        <div class="container">
-          <div class="guide-card">
-            <div class="guide-header">
-              <div>
-                <p class="eyebrow">Zero-Build Workflow</p>
-                <h2 class="guide-title">Add a new project in 60 seconds</h2>
-                <p class="guide-subtitle">
-                  This site reads directly from <code>data/projects.js</code>. Edit it right on GitHub or push a commit—no bundler or build step required.
-                </p>
-              </div>
-              <button type="button" class="btn btn-secondary btn-sm" id="copy-template-btn">
-                Copy Template
-              </button>
-            </div>
-            <pre class="code-block"><code id="project-template-code"></code></pre>
           </div>
         </div>
       </section>
@@ -227,19 +273,17 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>
-          <span id="footer-copy">© 2026 naveen.lab</span>
-          <span class="dot-sep" aria-hidden="true">•</span>
-          <span>Hosted on GitHub Pages</span>
+          <span id="footer-copy">© 2026 BeyondZenith</span>
         </p>
         <div class="footer-links">
-          <a href="https://github.com/naveenalt2026-cpu/naveenalt2026-cpu.github.io" target="_blank" rel="noopener noreferrer">Site Source</a>
+          <a href="https://www.instagram.com/beyoundzenith/" target="_blank" rel="noopener noreferrer" id="footer-instagram-link">Instagram (@beyoundzenith)</a>
           <a href="https://github.com/naveenalt2026-cpu" target="_blank" rel="noopener noreferrer" id="footer-github-link">GitHub</a>
           <a href="#top">Back to top ↑</a>
         </div>
       </div>
     </footer>
 
-    <!-- Project Detail Modal -->
+    <!-- Experiment Detail Modal -->
     <div class="modal-backdrop" id="project-modal" hidden aria-hidden="true">
       <div
         class="modal-dialog"
@@ -247,7 +291,7 @@
         aria-modal="true"
         aria-labelledby="modal-title"
       >
-        <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close experiment details">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M18 6L6 18M6 6l12 12" />
           </svg>
@@ -265,7 +309,7 @@
           <div class="modal-actions" id="modal-actions"></div>
 
           <div class="modal-section" id="modal-vibe-section">
-            <h3>Vibecoding Notes</h3>
+            <h3>Behind the Experiment</h3>
             <p id="modal-vibe-notes"></p>
           </div>
 
@@ -281,7 +325,7 @@
 
           <div class="modal-section" id="modal-quickstart-section">
             <div class="section-inline-head">
-              <h3>Quick Start</h3>
+              <h3>How to Try It</h3>
               <button type="button" class="copy-mini-btn" id="copy-quickstart-btn">Copy</button>
             </div>
             <pre class="code-block"><code id="modal-quickstart"></code></pre>
@@ -292,7 +336,7 @@
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="./data/projects.js"></script>
-    <script src="./app.js"></script>
+    <script src="./data/projects.js?v=2"></script>
+    <script src="./app.js?v=2"></script>
   </body>
 </html>

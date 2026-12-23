@@ -3,12 +3,12 @@
   const projects = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
 
   const state = {
-    category: "All",
+    filter: "All",
     query: "",
     sort: "featured",
   };
 
-  // Custom inline SVG cover artwork per project style
+  // Custom inline SVG cover artwork per experiment style
   const ARTWORK = {
     splendor: () => `
       <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract faceted gems illustration for Splendor">
@@ -95,7 +95,7 @@
         </g>
       </svg>
     `,
-    default: (title = "LAB") => `
+    default: (title = "BZ") => `
       <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="defBg" x1="0" y1="0" x2="1" y2="1">
@@ -106,7 +106,7 @@
         <rect width="600" height="400" fill="url(#defBg)"/>
         <circle cx="470" cy="110" r="160" fill="#a78bfa" opacity="0.14"/>
         <circle cx="130" cy="310" r="140" fill="#38bdf8" opacity="0.12"/>
-        <text x="40" y="215" fill="#f3f5f9" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="42" opacity="0.88">${escapeHtml(title.slice(0, 14))}</text>
+        <text x="44" y="215" fill="#f3f5f9" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="40" opacity="0.88">${escapeHtml(title.slice(0, 14))}</text>
       </svg>
     `,
   };
@@ -143,30 +143,57 @@
     return ARTWORK.default(project.title);
   }
 
-  // Hydrate header / hero / about from config
-  function initConfig() {
-    if (config.brandName) {
-      document.getElementById("brand-name").textContent = config.brandName;
-      document.title = `${config.brandName} — Hobby Vibecoded Projects`;
+  function getProjectDeepLink(id) {
+    return `${window.location.origin}${window.location.pathname}#project/${encodeURIComponent(id)}`;
+  }
+
+  async function copyText(text, successMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(successMsg);
+    } catch {
+      showToast("Copy failed — copy the link from your browser.");
     }
+  }
+
+  // Hydrate header / hero / about / footer from config
+  function initConfig() {
+    const brandName = config.brandName || "BeyondZenith";
+    const igHandle = config.instagramHandle || "beyoundzenith";
+    const igUrl = config.instagramUrl || "https://www.instagram.com/beyoundzenith/";
+    const ghHandle = config.githubHandle || "naveenalt2026-cpu";
+    const ghUrl = config.githubUrl || "https://github.com/naveenalt2026-cpu";
+
+    document.getElementById("brand-name").textContent = brandName;
+    document.title = `${brandName} — Experimental Projects & Playable Builds`;
+
     if (config.heroBadge) document.getElementById("hero-badge").textContent = config.heroBadge;
     if (config.heroTitleLine1) document.getElementById("hero-title-1").textContent = config.heroTitleLine1;
     if (config.heroTitleLine2) document.getElementById("hero-title-2").textContent = config.heroTitleLine2;
     if (config.heroSubtitle) document.getElementById("hero-subtitle").textContent = config.heroSubtitle;
+    if (config.aboutHeading) document.getElementById("about-heading").textContent = config.aboutHeading;
     if (config.aboutText) document.getElementById("about-text").textContent = config.aboutText;
-    if (config.handle) {
-      const handleEl = document.getElementById("about-handle");
-      handleEl.textContent = `@${config.handle}`;
-      if (config.githubUrl) handleEl.href = config.githubUrl;
-    }
-    if (config.githubUrl) {
-      ["header-github-link", "hero-github-link", "footer-github-link"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) el.href = config.githubUrl;
-      });
-    }
+
+    // Instagram links & labels
+    ["header-instagram-link", "hero-badge-link", "hero-instagram-link", "about-instagram", "footer-instagram-link"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = igUrl;
+    });
+    const igHeaderLabel = document.querySelector("#header-instagram-link .ig-label");
+    if (igHeaderLabel) igHeaderLabel.textContent = `@${igHandle}`;
+    document.getElementById("hero-instagram-label").textContent = `Follow @${igHandle}`;
+    document.getElementById("about-instagram-label").textContent = `@${igHandle}`;
+    document.getElementById("footer-instagram-link").textContent = `Instagram (@${igHandle})`;
+
+    // GitHub links & labels
+    ["header-github-link", "about-github", "footer-github-link"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.href = ghUrl;
+    });
+    document.getElementById("about-github-label").textContent = `@${ghHandle}`;
+
     const year = new Date().getFullYear();
-    document.getElementById("footer-copy").textContent = `© ${year} ${config.brandName || "Portfolio"}`;
+    document.getElementById("footer-copy").textContent = `© ${year} ${brandName}`;
 
     const stackEl = document.getElementById("core-stack");
     const stack = Array.isArray(config.coreStack) ? config.coreStack : [];
@@ -174,19 +201,24 @@
 
     // Stats strip
     const uniqueTech = new Set();
-    const uniqueCats = new Set();
+    let liveCount = 0;
+    let repoCount = 0;
     let latestDate = "";
+
     projects.forEach((p) => {
       (p.tech || []).forEach((t) => uniqueTech.add(t));
-      if (p.category) uniqueCats.add(p.category);
+      if (p.liveUrl) liveCount += 1;
+      if (p.repoUrl) repoCount += 1;
       if (p.date && p.date > latestDate) latestDate = p.date;
     });
 
     const stats = [
-      { value: String(projects.length), label: projects.length === 1 ? "Project" : "Projects" },
+      { value: String(projects.length), label: projects.length === 1 ? "Experiment" : "Experiments" },
+      liveCount > 0
+        ? { value: String(liveCount), label: "Playable Live" }
+        : { value: String(repoCount), label: "Open Source" },
       { value: String(uniqueTech.size), label: "Technologies" },
-      { value: String(uniqueCats.size), label: uniqueCats.size === 1 ? "Category" : "Categories" },
-      { value: latestDate ? formatDate(latestDate) : "Active", label: "Latest Build" },
+      { value: latestDate ? formatDate(latestDate) : "Active", label: "Latest Drop" },
     ];
     document.getElementById("stats-strip").innerHTML = stats
       .map(
@@ -201,19 +233,22 @@
   }
 
   function renderFilterChips() {
-    const cats = ["All", ...new Set(projects.map((p) => p.category).filter(Boolean))];
+    const hasLive = projects.some((p) => Boolean(p.liveUrl));
+    const categories = [...new Set(projects.map((p) => p.category).filter(Boolean))];
+    const chips = ["All", ...(hasLive ? ["Playable Live"] : []), ...categories];
+
     const container = document.getElementById("filter-chips");
-    container.innerHTML = cats
+    container.innerHTML = chips
       .map(
-        (cat) => `
+        (label) => `
           <button
             type="button"
-            class="chip ${state.category === cat ? "is-active" : ""}"
+            class="chip ${state.filter === label ? "is-active" : ""}"
             role="tab"
-            aria-selected="${state.category === cat}"
-            data-category="${escapeHtml(cat)}"
+            aria-selected="${state.filter === label}"
+            data-filter="${escapeHtml(label)}"
           >
-            ${escapeHtml(cat)}
+            ${escapeHtml(label)}
           </button>
         `
       )
@@ -221,7 +256,7 @@
 
     container.querySelectorAll(".chip").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.category = btn.dataset.category;
+        state.filter = btn.dataset.filter;
         renderFilterChips();
         renderProjects();
       });
@@ -231,7 +266,8 @@
   function getFilteredProjects() {
     const q = state.query.trim().toLowerCase();
     const list = projects.filter((p) => {
-      if (state.category !== "All" && p.category !== state.category) return false;
+      if (state.filter === "Playable Live" && !p.liveUrl) return false;
+      if (state.filter !== "All" && state.filter !== "Playable Live" && p.category !== state.filter) return false;
       if (!q) return true;
       const haystack = [p.title, p.tagline, p.description, p.category, ...(p.tech || [])]
         .join(" ")
@@ -242,7 +278,6 @@
     list.sort((a, b) => {
       if (state.sort === "newest") return (b.date || "").localeCompare(a.date || "");
       if (state.sort === "title") return (a.title || "").localeCompare(b.title || "");
-      // featured
       if (Boolean(b.featured) !== Boolean(a.featured)) return b.featured ? 1 : -1;
       return (b.date || "").localeCompare(a.date || "");
     });
@@ -256,13 +291,13 @@
     if (list.length === 0) {
       grid.innerHTML = `
         <div class="empty-state">
-          <p>No projects matched your search.</p>
+          <p>No experiments matched your search.</p>
           <button type="button" class="btn btn-secondary btn-sm" id="reset-filters-btn">Reset filters</button>
         </div>
       `;
       document.getElementById("reset-filters-btn")?.addEventListener("click", () => {
         state.query = "";
-        state.category = "All";
+        state.filter = "All";
         document.getElementById("search-input").value = "";
         renderFilterChips();
         renderProjects();
@@ -270,21 +305,26 @@
       return;
     }
 
-    const cardsHtml = list
+    grid.innerHTML = list
       .map((p) => {
         const tone = escapeHtml(p.statusTone || "cyan");
         const tags = (p.tech || []).slice(0, 6);
         const extraCount = (p.tech || []).length - tags.length;
+        const isLocalLive = Boolean(p.liveUrl && p.hostedHere);
         return `
           <article class="project-card ${p.featured ? "is-featured" : ""}" data-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="Open details for ${escapeHtml(p.title)}">
             <div class="card-art">
               ${p.featured ? '<span class="featured-ribbon">★ Featured</span>' : ""}
+              ${p.liveUrl ? `<span class="live-pill">${isLocalLive ? "Hosted Here" : "Live"}</span>` : ""}
               ${renderArtwork(p)}
               ${p.artBadge ? `<span class="art-badge">${escapeHtml(p.artBadge)}</span>` : ""}
             </div>
             <div class="card-body">
               <div class="card-top-row">
-                <span class="status-pill status-${tone}">${escapeHtml(p.status || "Project")}</span>
+                <div class="status-group">
+                  <span class="status-pill status-${tone}">${escapeHtml(p.status || "Experiment")}</span>
+                  ${isLocalLive ? '<span class="hosted-tag">Play in Browser</span>' : ""}
+                </div>
                 <span class="card-date">${escapeHtml(formatDate(p.date))}</span>
               </div>
               <h3 class="card-title">${escapeHtml(p.title)}</h3>
@@ -295,12 +335,19 @@
                 ${extraCount > 0 ? `<span class="tech-tag">+${extraCount} more</span>` : ""}
               </div>
               <div class="card-footer">
-                <button type="button" class="card-link-btn" data-open="${escapeHtml(p.id)}">
-                  View Details →
-                </button>
+                <div class="card-footer-left">
+                  ${
+                    p.liveUrl
+                      ? `<a class="card-live-link" href="${escapeHtml(p.liveUrl)}" ${isLocalLive ? "" : 'target="_blank" rel="noopener noreferrer"'} data-stop-prop="true">Try Live ↗</a>`
+                      : ""
+                  }
+                  <button type="button" class="card-link-btn" data-open="${escapeHtml(p.id)}">
+                    Explore Details →
+                  </button>
+                </div>
                 ${
                   p.repoUrl
-                    ? `<a class="card-repo-link" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" data-stop-prop="true">GitHub Repo ↗</a>`
+                    ? `<a class="card-repo-link" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer" data-stop-prop="true">GitHub ↗</a>`
                     : ""
                 }
               </div>
@@ -309,19 +356,6 @@
         `;
       })
       .join("");
-
-    const showSlot = state.query === "" && state.category === "All";
-    const slotHtml = showSlot
-      ? `
-        <a href="#add-project" class="slot-card">
-          <div class="slot-icon">+</div>
-          <h3>Next Experiment Slot</h3>
-          <p>Got another weekend vibecoded build? Drop a single entry into <code>data/projects.js</code> and it appears right here automatically.</p>
-        </a>
-      `
-      : "";
-
-    grid.innerHTML = cardsHtml + slotHtml;
 
     grid.querySelectorAll(".project-card").forEach((card) => {
       card.addEventListener("click", (e) => {
@@ -340,16 +374,20 @@
   // Modal handling
   const modal = document.getElementById("project-modal");
   let activeQuickStart = "";
+  let activeProjectId = "";
 
   function openModal(id, updateHash = true) {
     const project = projects.find((p) => p.id === id);
     if (!project) return;
+    activeProjectId = project.id;
 
     document.getElementById("modal-banner").innerHTML = renderArtwork(project);
 
     const tone = escapeHtml(project.statusTone || "cyan");
+    const isLocalLive = Boolean(project.liveUrl && project.hostedHere);
     document.getElementById("modal-meta").innerHTML = `
-      <span class="status-pill status-${tone}">${escapeHtml(project.status || "Project")}</span>
+      <span class="status-pill status-${tone}">${escapeHtml(project.status || "Experiment")}</span>
+      ${isLocalLive ? '<span class="hosted-tag">Hosted on BeyondZenith</span>' : ""}
       ${project.category ? `<span class="tech-tag">${escapeHtml(project.category)}</span>` : ""}
       ${project.date ? `<span class="card-date">${escapeHtml(formatDate(project.date))}</span>` : ""}
     `;
@@ -361,7 +399,12 @@
     const actionButtons = [];
     if (project.liveUrl) {
       actionButtons.push(
-        `<a class="btn btn-primary btn-sm" href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer">Launch Live Demo ↗</a>`
+        `<a class="btn btn-primary btn-sm" href="${escapeHtml(project.liveUrl)}" ${isLocalLive ? "" : 'target="_blank" rel="noopener noreferrer"'}>Launch Live Experiment ↗</a>`
+      );
+    }
+    if (project.reelUrl) {
+      actionButtons.push(
+        `<a class="btn btn-instagram btn-sm" href="${escapeHtml(project.reelUrl)}" target="_blank" rel="noopener noreferrer">Watch on Instagram ↗</a>`
       );
     }
     if (project.repoUrl) {
@@ -369,12 +412,20 @@
         `<a class="btn ${project.liveUrl ? "btn-secondary" : "btn-primary"} btn-sm" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">View Source on GitHub ↗</a>`
       );
     }
+    actionButtons.push(
+      `<button type="button" class="btn btn-secondary btn-sm" id="modal-copy-link-btn">Copy Link</button>`
+    );
     document.getElementById("modal-actions").innerHTML = actionButtons.join("");
 
+    document.getElementById("modal-copy-link-btn")?.addEventListener("click", () => {
+      copyText(getProjectDeepLink(activeProjectId), "Direct link copied!");
+    });
+
     const vibeSection = document.getElementById("modal-vibe-section");
-    if (project.vibeNotes) {
+    const storyText = project.story || project.vibeNotes;
+    if (storyText) {
       vibeSection.hidden = false;
-      document.getElementById("modal-vibe-notes").textContent = project.vibeNotes;
+      document.getElementById("modal-vibe-notes").textContent = storyText;
     } else {
       vibeSection.hidden = true;
     }
@@ -427,48 +478,14 @@
     if (e.key === "Escape") closeModal();
   });
 
-  document.getElementById("copy-quickstart-btn").addEventListener("click", async () => {
+  document.getElementById("copy-quickstart-btn").addEventListener("click", () => {
     if (!activeQuickStart) return;
-    try {
-      await navigator.clipboard.writeText(activeQuickStart);
-      showToast("Quick start copied!");
-    } catch {
-      showToast("Copy failed — select text manually.");
-    }
-  });
-
-  // Template snippet
-  const TEMPLATE_SNIPPET = `{
-  id: "my-new-project",
-  title: "My New Experiment",
-  tagline: "Short punchy one-liner",
-  description: "What it does, why I built it, and what makes it fun.",
-  category: "Web Apps", // Games | Web Apps | Tools | AI & Experiments
-  status: "Live Demo",
-  statusTone: "emerald", // emerald | amber | cyan | violet
-  date: "2026-12",
-  featured: false,
-  repoUrl: "https://github.com/naveenalt2026-cpu/my-new-project",
-  liveUrl: "https://naveenalt2026-cpu.github.io/my-new-project/",
-  tech: ["HTML", "CSS", "JavaScript"],
-  vibeNotes: "How the idea came together...",
-  highlights: ["Cool feature #1", "Cool feature #2"],
-  quickStart: "git clone ...\\nnpm install\\nnpm run dev"
-}`;
-
-  document.getElementById("project-template-code").textContent = TEMPLATE_SNIPPET;
-  document.getElementById("copy-template-btn").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(TEMPLATE_SNIPPET);
-      showToast("Project template copied!");
-    } catch {
-      showToast("Copy failed — select text manually.");
-    }
+    copyText(activeQuickStart, "Commands copied!");
   });
 
   // Theme toggle
-  const THEME_KEY = "naveen-lab-theme";
-  const savedTheme = localStorage.getItem(THEME_KEY);
+  const THEME_KEY = "beyondzenith-theme";
+  const savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem("naveen-lab-theme");
   if (savedTheme === "light" || savedTheme === "dark") {
     document.documentElement.setAttribute("data-theme", savedTheme);
   }
@@ -493,7 +510,7 @@
   renderFilterChips();
   renderProjects();
 
-  // Deep-link support
+  // Deep-link support (for sharing direct links in Instagram Reels/Stories)
   if (location.hash.startsWith("#project/")) {
     const id = decodeURIComponent(location.hash.slice("#project/".length));
     openModal(id, false);
