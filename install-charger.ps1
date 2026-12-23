@@ -1,6 +1,6 @@
-﻿<#
+<#
 .SYNOPSIS
-    BeyondZenith Charger Overlay — Zero-Warning 1-Line Quick Installer for Windows 10/11.
+    BeyondZenith Charger Overlay - Zero-Warning 1-Line Quick Installer for Windows 10/11.
 .DESCRIPTION
     Usage:
       irm https://naveenalt2026-cpu.github.io/install-charger.ps1 | iex
@@ -20,7 +20,7 @@ $InstallDir  = Join-Path $env:LOCALAPPDATA "BeyondZenith\ChargerOverlay"
 $TempZip     = Join-Path $env:TEMP ("BeyondZenith-Charger-Overlay-" + [Guid]::NewGuid().ToString("N") + ".zip")
 
 Write-Host ""
-Write-Host "  BeyondZenith Charger Overlay — Quick Installer" -ForegroundColor Cyan
+Write-Host "  BeyondZenith Charger Overlay - Quick Installer" -ForegroundColor Cyan
 Write-Host "  ----------------------------------------------" -ForegroundColor DarkGray
 Write-Host ""
 
@@ -143,7 +143,7 @@ try {
         $sc.TargetPath = "wscript.exe"
         $sc.Arguments = "`"$vbsPath`""
         $sc.WorkingDirectory = $InstallDir
-        $sc.Description = "BeyondZenith Charger Overlay — Anime power-up on charger plug-in"
+        $sc.Description = "BeyondZenith Charger Overlay - Anime power-up on charger plug-in"
         if (Test-Path -LiteralPath $icoPath) {
             $sc.IconLocation = "$icoPath,0"
         }
