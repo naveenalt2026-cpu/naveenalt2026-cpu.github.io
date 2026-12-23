@@ -253,38 +253,6 @@
     const stackEl = document.getElementById("core-stack");
     const stack = Array.isArray(config.coreStack) ? config.coreStack : [];
     stackEl.innerHTML = stack.map((item) => `<span class="tech-tag">${escapeHtml(item)}</span>`).join("");
-
-    // Stats strip
-    const uniqueTech = new Set();
-    let liveCount = 0;
-    let repoCount = 0;
-    let latestDate = "";
-
-    projects.forEach((p) => {
-      (p.tech || []).forEach((t) => uniqueTech.add(t));
-      if (p.liveUrl) liveCount += 1;
-      if (p.repoUrl) repoCount += 1;
-      if (p.date && p.date > latestDate) latestDate = p.date;
-    });
-
-    const stats = [
-      { value: String(projects.length), label: projects.length === 1 ? "Experiment" : "Experiments" },
-      liveCount > 0
-        ? { value: String(liveCount), label: "Playable Live" }
-        : { value: String(repoCount), label: "Open Source" },
-      { value: String(uniqueTech.size), label: "Technologies" },
-      { value: latestDate ? formatDate(latestDate) : "Active", label: "Latest Drop" },
-    ];
-    document.getElementById("stats-strip").innerHTML = stats
-      .map(
-        (s) => `
-          <div class="stat-item">
-            <div class="stat-value">${escapeHtml(s.value)}</div>
-            <div class="stat-label">${escapeHtml(s.label)}</div>
-          </div>
-        `
-      )
-      .join("");
   }
 
   function renderFilterChips() {
