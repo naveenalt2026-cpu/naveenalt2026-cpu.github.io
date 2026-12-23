@@ -505,11 +505,25 @@
         padding: 44px 0;
       }
 
+      /* Download Section */
+      .install-grid {
+        display: grid;
+        gap: 18px;
+      }
+
       .download-card {
         background: linear-gradient(140deg, rgba(19, 26, 42, 0.95), rgba(13, 17, 29, 0.95));
         border: 1px solid var(--border-strong);
         border-radius: 22px;
-        padding: 32px;
+        padding: 30px 32px;
+      }
+
+      .download-card.is-quick {
+        border-color: rgba(56, 189, 248, 0.42);
+        background: linear-gradient(140deg, rgba(15, 29, 48, 0.96), rgba(13, 17, 29, 0.96));
+      }
+
+      .download-card-row {
         display: grid;
         grid-template-columns: 1.25fr auto;
         gap: 24px;
@@ -519,14 +533,85 @@
       .download-card h2 {
         margin: 0 0 8px;
         font-family: var(--font-display);
-        font-size: clamp(1.45rem, 3vw, 1.9rem);
+        font-size: clamp(1.38rem, 2.8vw, 1.8rem);
         letter-spacing: -0.02em;
       }
 
       .download-card p {
         margin: 0 0 14px;
         color: var(--text-sec);
-        font-size: 0.96rem;
+        font-size: 0.94rem;
+      }
+
+      .rec-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(52, 211, 153, 0.14);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+        color: #6ee7b7;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .cmd-box {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px 12px 18px;
+        border-radius: 14px;
+        background: #080b13;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        margin: 16px 0 14px;
+        overflow-x: auto;
+      }
+
+      .cmd-box code {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: #bae6fd;
+        white-space: nowrap;
+        flex: 1;
+        min-width: 0;
+        overflow-x: auto;
+      }
+
+      .btn-copy-cmd {
+        padding: 9px 16px;
+        font-size: 0.84rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        background: linear-gradient(120deg, #38bdf8, #6366f1);
+        color: #06090f;
+      }
+
+      .btn-copy-cmd.is-copied {
+        background: linear-gradient(120deg, #34d399, #10b981);
+      }
+
+      .quick-hint {
+        margin: 0;
+        font-size: 0.85rem;
+        color: var(--text-sec);
+      }
+
+      .quick-hint strong {
+        color: var(--text);
+      }
+
+      .unblock-tip {
+        margin: 14px 0 0;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: rgba(245, 158, 11, 0.09);
+        border: 1px solid rgba(245, 158, 11, 0.32);
+        font-size: 0.83rem;
+        color: #fde68a;
       }
 
       .compat-pills {
@@ -692,8 +777,15 @@
 
       @media (max-width: 820px) {
         .download-card {
+          padding: 22px 20px;
+        }
+        .download-card-row {
           grid-template-columns: 1fr;
-          padding: 24px;
+        }
+        .cmd-box {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 10px;
         }
         .download-actions {
           min-width: 0;
@@ -771,7 +863,7 @@
     <main>
       <section class="hero">
         <div class="container">
-          <div class="badge">Windows 10 / 11 • Free &amp; Open Source • v1.0</div>
+          <div class="badge">Windows 10 / 11 • Free &amp; Open Source • v1.1</div>
           <h1>
             Plug in your charger.<br />
             <span class="accent-text">Trigger a full-screen power-up.</span>
@@ -835,38 +927,66 @@
 
       <section class="section" id="download">
         <div class="container">
-          <div class="download-card">
-            <div>
-              <p class="eyebrow">Ready to Ship · v1.0.0</p>
-              <h2>Download for Windows 10 / 11</h2>
+          <div class="install-grid">
+            <!-- Option 1: Zero-Warning Quick Install -->
+            <div class="download-card is-quick">
+              <div class="rec-badge">★ Recommended · Zero Windows Security Warning</div>
+              <h2>Quick Install via Windows PowerShell (v1.1)</h2>
               <p>
-                Includes the reworked dark-glass Control Panel, System Tray icon, instant Preview buttons,
-                one-click Start with Windows, and both HD overlay packs (Goku Blue &amp; Naruto Rasengan).
+                Downloads the latest release with a live progress bar (<code>%</code>, <code>MB</code>, <code>MB/s</code>),
+                installs cleanly to <code>%LOCALAPPDATA%\BeyondZenith\ChargerOverlay</code>, creates custom-icon
+                <strong>Desktop &amp; Start Menu shortcuts</strong>, and opens the Control Panel automatically.
               </p>
-              <div class="compat-pills">
-                <span class="compat-pill">Zero Dependencies</span>
-                <span class="compat-pill">No Python / Node Required</span>
-                <span class="compat-pill">Click-Through &amp; Always-On-Top</span>
-                <span class="compat-pill">MIT Licensed</span>
+
+              <div class="cmd-box">
+                <code id="install-cmd">irm https://naveenalt2026-cpu.github.io/install-charger.ps1 | iex</code>
+                <button type="button" class="btn btn-copy-cmd" id="copy-cmd-btn">Copy Command</button>
               </div>
+
+              <p class="quick-hint">
+                Press <strong>Win + R</strong> → type <code>powershell</code> → hit <strong>Enter</strong> → right-click to paste &amp; press <strong>Enter</strong>.
+                <a href="https://naveenalt2026-cpu.github.io/install-charger.ps1" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: underline;">Inspect script ↗</a>
+              </p>
             </div>
 
-            <div class="download-actions">
-              <a
-                class="btn btn-download"
-                id="download-zip-btn"
-                href="https://github.com/naveenalt2026-cpu/charger-anime-overlay/releases/latest/download/BeyondZenith-Charger-Overlay-v1.0.zip"
-              >
-                ↓ Download v1.0 ZIP (~253 MB)
-              </a>
-              <a
-                class="btn btn-secondary"
-                href="https://github.com/naveenalt2026-cpu/charger-anime-overlay"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Source on GitHub ↗
-              </a>
+            <!-- Option 2: Manual ZIP Download -->
+            <div class="download-card">
+              <div class="download-card-row">
+                <div>
+                  <p class="eyebrow">Alternative · Manual ZIP</p>
+                  <h2>Download Portable ZIP (~253 MB)</h2>
+                  <p>
+                    Prefer downloading through your browser? Grab the full v1.1 release ZIP containing the reworked
+                    Control Panel (Global Settings + hover tooltips), custom icon, and both HD overlay packs.
+                  </p>
+                  <div class="compat-pills">
+                    <span class="compat-pill">Zero Dependencies</span>
+                    <span class="compat-pill">Click-Through &amp; Always-On-Top</span>
+                    <span class="compat-pill">MIT Licensed</span>
+                  </div>
+                  <p class="unblock-tip">
+                    💡 <strong>Skip the Windows warning:</strong> Right-click the downloaded ZIP → <strong>Properties</strong> → check <strong>Unblock</strong> → <strong>Apply</strong> → then <strong>Extract All...</strong>
+                  </p>
+                </div>
+
+                <div class="download-actions">
+                  <a
+                    class="btn btn-download"
+                    id="download-zip-btn"
+                    href="https://github.com/naveenalt2026-cpu/charger-anime-overlay/releases/latest/download/BeyondZenith-Charger-Overlay.zip"
+                  >
+                    ↓ Download v1.1 ZIP (~253 MB)
+                  </a>
+                  <a
+                    class="btn btn-secondary"
+                    href="https://github.com/naveenalt2026-cpu/charger-anime-overlay"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View Source on GitHub ↗
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -876,34 +996,34 @@
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Setup Guide</p>
-            <h2 class="section-title">How to download &amp; use it in 3 steps</h2>
+            <h2 class="section-title">How to get started in 3 steps</h2>
           </div>
 
           <div class="steps-grid">
             <div class="step-card">
               <div class="step-num">1</div>
-              <h3>Download &amp; Extract</h3>
+              <h3>Run Quick Install</h3>
               <p>
-                Hit the Download button above to get <code>BeyondZenith-Charger-Overlay-v1.0.zip</code>.
-                Right-click the ZIP and choose <strong>Extract All...</strong> into any folder you want to keep.
+                Copy the 1-line command above, open <strong>PowerShell</strong> (<code>Win + R</code> → <code>powershell</code>),
+                paste, and press Enter. Watch the live download bar finish (~253 MB).
               </p>
             </div>
 
             <div class="step-card">
               <div class="step-num">2</div>
-              <h3>Launch the Control Panel</h3>
+              <h3>Pick &amp; Preview Your Mode</h3>
               <p>
-                Double-click <code>Launch Charger Overlay.vbs</code> (or <code>Start Charger Overlay.bat</code>).
-                It opens the dark control panel and preloads both HD overlays into RAM (~1–2 seconds).
+                The dark Control Panel opens automatically. Choose <strong>Goku Blue</strong> or <strong>Naruto Rasengan</strong>,
+                then hit <strong>▶ Preview Overlay</strong> to test the full-screen animation &amp; sound immediately.
               </p>
             </div>
 
             <div class="step-card">
               <div class="step-num">3</div>
-              <h3>Pick, Preview &amp; Auto-Start</h3>
+              <h3>Set Global Settings &amp; Close to Tray</h3>
               <p>
-                Choose <strong>Goku Blue</strong> or <strong>Naruto Rasengan</strong>, tap <strong>Preview Overlay</strong>,
-                turn on <strong>Start with Windows</strong>, and close to the system tray. Plug in your charger anytime!
+                Use the <strong>Global Settings</strong> card to pause/resume charger detection or turn on
+                <strong>Start with Windows</strong>. Close (<code>×</code>) to hide it in your system tray — plug in anytime!
               </p>
             </div>
           </div>
@@ -919,16 +1039,16 @@
 
           <div class="faq-list">
             <details class="faq-item">
-              <summary>Why is the download ~253 MB?</summary>
+              <summary>Why does the 1-line command avoid the Windows security warning?</summary>
               <p>
-                Both animations ship as pre-decoded HD transparent frame packs (120 frames for Goku Blue and 78 frames for Naruto Rasengan) plus uncompressed stereo WAV audio so playback starts in zero milliseconds on charger plug-in without needing ffmpeg or Python installed.
+                Browser downloads attach a Windows "Mark-of-the-Web" flag to ZIP files, triggering the popup on extracted scripts. The PowerShell Quick Installer downloads directly from GitHub Releases over HTTPS with no Mark-of-the-Web tag, and the full script is open to inspect at <code>install-charger.ps1</code>.
               </p>
             </details>
 
             <details class="faq-item">
-              <summary>Why does Windows show an "Open File — Security Warning"?</summary>
+              <summary>Why is the download ~253 MB?</summary>
               <p>
-                Because this is a free, unsigned open-source hobby app. Every line of code is plain text and easy to inspect inside <code>app/ChargerOverlayApp.ps1</code>, <code>app/install-autostart.ps1</code>, and <code>app/uninstall-autostart.ps1</code> (and on GitHub).
+                Both animations ship as pre-decoded HD transparent frame packs (120 frames for Goku Blue and 78 frames for Naruto Rasengan) plus uncompressed stereo WAV audio so playback starts in zero milliseconds on charger plug-in without needing ffmpeg or Python installed.
               </p>
             </details>
 
@@ -942,14 +1062,14 @@
             <details class="faq-item">
               <summary>How do I uninstall it?</summary>
               <p>
-                Open the Control Panel (or right-click the system tray icon), click <strong>Uninstall</strong> to remove the Windows startup task and exit, and then delete the extracted folder.
+                Open the Control Panel (or right-click the system tray icon), click <strong>Uninstall</strong> to remove the Windows startup task and Desktop/Start Menu shortcuts and exit, then delete <code>%LOCALAPPDATA%\BeyondZenith\ChargerOverlay</code>.
               </p>
             </details>
 
             <details class="faq-item">
               <summary>Does it work on Mac or Linux?</summary>
               <p>
-                Not yet — v1.0 is built specifically for Windows 10 and 11 using native WPF, Win32 layered windows, and <code>waveOut</code>.
+                Not yet — v1.1 is built specifically for Windows 10 and 11 using native WPF, Win32 layered windows, and <code>waveOut</code>.
               </p>
             </details>
           </div>
@@ -1070,6 +1190,25 @@
           soundBtn.setAttribute("aria-pressed", String(soundOn));
           soundBtn.textContent = soundOn ? "🔊 Sound: On" : "🔇 Sound: Off";
         });
+
+        const copyCmdBtn = document.getElementById("copy-cmd-btn");
+        const installCmd = document.getElementById("install-cmd");
+        if (copyCmdBtn && installCmd) {
+          copyCmdBtn.addEventListener("click", async () => {
+            const cmd = installCmd.textContent.trim();
+            try {
+              await navigator.clipboard.writeText(cmd);
+              copyCmdBtn.textContent = "✓ Copied!";
+              copyCmdBtn.classList.add("is-copied");
+            } catch {
+              copyCmdBtn.textContent = "Select & Copy";
+            }
+            window.setTimeout(() => {
+              copyCmdBtn.textContent = "Copy Command";
+              copyCmdBtn.classList.remove("is-copied");
+            }, 2200);
+          });
+        }
       })();
     </script>
   </body>

@@ -64,17 +64,16 @@ window.PROJECTS = [
     vibeNotes:
       "Built to make plugging in a laptop feel like powering up—without installing Python, Node, or bloated runtimes. Both HD transparent frame packs and audio stay preloaded in RAM and lock directly to the Windows audio hardware clock for zero-lag sync.",
     highlights: [
-      "Interactive browser demo hosted right here on BeyondZenith + portable Windows 10/11 v1.0 release ZIP",
-      "Reworked dark-glass WPF Control Panel with live AC / battery status, mode cards, and instant Preview",
-      "System Tray icon with mode switching, Pause / Resume listener, and one-click Start with Windows",
+      "1-line zero-warning PowerShell Quick Installer with live download progress (%, MB, MB/s) & Desktop/Start Menu shortcuts",
+      "Interactive browser demo hosted right here on BeyondZenith + portable Windows 10/11 v1.1 release ZIP",
+      "Reworked dark-glass WPF Control Panel with dedicated Global Settings card, hover tooltips, live AC / battery status, and instant Preview",
+      "System Tray icon with custom app icon, mode switching, Pause / Resume trigger, and one-click Start with Windows",
       "Goku Super Saiyan Blue (5.0s remastered bass drop + blue aura) and Naruto Rasengan (3.25s chakra burst)",
       "Click-through & always-on-top Win32 layered overlay — never steals focus from games or apps",
-      "Zero external dependencies — runs natively on Windows 10/11 from any extracted folder",
+      "Zero external dependencies — runs natively on Windows 10/11",
     ],
-    quickStart: `# 1. Download BeyondZenith-Charger-Overlay-v1.0.zip from:
-#    https://github.com/naveenalt2026-cpu/charger-anime-overlay/releases/latest
-# 2. Right-click the ZIP -> Extract All...
-# 3. Double-click "Launch Charger Overlay.vbs"`,
+    quickStart: `# Recommended (Windows PowerShell — zero security warning):
+irm https://naveenalt2026-cpu.github.io/install-charger.ps1 | iex`,
   },
   {
     id: "splendor-mod",
